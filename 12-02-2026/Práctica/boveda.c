@@ -60,3 +60,18 @@ int evaluar_riesgo_operacion(const double monto) {
 	}
 	return 0;
 }
+
+int destruir_boveda(Boveda *const bov) {
+	if (bov == NULL) {
+		return ERR_NULL_POINTER;
+	}
+	
+	free(bov->historial_movimientos);
+	bov->historial_movimientos = NULL;
+	bov->id_terminal = 0;
+	bov->saldo_actual = 0.0;
+	bov->cantidad_movimientos = 0;
+	bov->capacidad_maxima = 0;
+	
+	return SUCCESS;
+}
