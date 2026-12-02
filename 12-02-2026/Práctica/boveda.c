@@ -50,3 +50,13 @@ int registrar_extraccion(Boveda *const bov, const double monto, double *const nu
 	
 	return SUCCESS;
 }
+
+int evaluar_riesgo_operacion(const double monto) {
+	if (monto <= 0.0) {
+		return -1;
+	}
+	if (monto >= MONTO_MINIMO_OPERABLE && monto <= MONTO_MAXIMO_SIN_ALERTA) {
+		return 1;
+	}
+	return 0;
+}
